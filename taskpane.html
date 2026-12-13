@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رموز رياضية</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+  :root { --blue:#1f4e8c; --ink:#1d2433; --line:#d6dbe4; --soft:#f3f6fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px; font-family:"Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+         color:var(--ink); background:#fff; font-size:15px; }
+  h1 { font-size:18px; margin:0 0 4px; color:var(--blue); }
+  .sub { margin:0 0 16px; color:#5b6577; font-size:13px; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:14px; background:var(--soft); }
+  label { display:block; font-weight:600; margin:0 0 6px; }
+  input { width:100%; font-size:20px; padding:10px 12px; border:1px solid var(--line);
+          border-radius:8px; background:#fff; text-align:center; }
+  input:focus { outline:2px solid var(--blue); border-color:var(--blue); }
+  .field + .field { margin-top:12px; }
+  .preview { margin:16px 0; display:flex; justify-content:center; }
+  .frac { display:inline-flex; flex-direction:column; align-items:center; font-size:26px;
+          font-family:"Cambria Math", "Times New Roman", serif; min-width:48px; }
+  .frac span { padding:0 6px; min-height:1.2em; }
+  .frac .bar { border-top:2px solid var(--ink); width:100%; min-height:0; padding:0; }
+  .frac .empty { color:#b5bdca; }
+  button { width:100%; font-size:17px; font-weight:700; padding:12px; border:0;
+           border-radius:10px; background:var(--blue); color:#fff; cursor:pointer; }
+  button:active { transform:translateY(1px); }
+  button:disabled { opacity:.5; }
+  .msg { min-height:22px; margin-top:10px; font-size:14px; text-align:center; }
+  .msg.err { color:#b3261e; }
+  .msg.ok { color:#1e7a3c; }
+</style>
+</head>
+<body>
+  <h1>كسر</h1>
+  <p class="sub">اكتب البسط والمقام، ثم اضغط «إدراج».</p>
+
+  <div class="card">
+    <div class="field">
+      <label for="num">البسط</label>
+      <input id="num" autocomplete="off" inputmode="text" enterkeyhint="next">
+    </div>
+    <div class="field">
+      <label for="den">المقام</label>
+      <input id="den" autocomplete="off" inputmode="text" enterkeyhint="done">
+    </div>
+
+    <div class="preview" aria-hidden="true">
+      <div class="frac"><span id="pNum" class="empty">؟</span><span class="bar"></span><span id="pDen" class="empty">؟</span></div>
+    </div>
+
+    <button id="insert" type="button">إدراج</button>
+    <div id="msg" class="msg" role="status"></div>
+  </div>
+
+<script src="taskpane.js"></script>
+</body>
+</html>
