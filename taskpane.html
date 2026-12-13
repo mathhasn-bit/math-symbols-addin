@@ -28,6 +28,10 @@
            border-radius:10px; background:var(--blue); color:#fff; cursor:pointer; }
   button:active { transform:translateY(1px); }
   button:disabled { opacity:.5; }
+  .digits { display:flex; gap:6px; margin:0 0 12px; }
+  .digits button { flex:1; font-size:15px; font-weight:600; padding:8px; background:#fff;
+                   color:var(--ink); border:1px solid var(--line); }
+  .digits button[aria-pressed="true"] { background:var(--blue); color:#fff; border-color:var(--blue); }
   .msg { min-height:22px; margin-top:10px; font-size:14px; text-align:center; }
   .msg.err { color:#b3261e; }
   .msg.ok { color:#1e7a3c; }
@@ -38,6 +42,11 @@
   <p class="sub">اكتب البسط والمقام، ثم اضغط «إدراج».</p>
 
   <div class="card">
+    <label>الأرقام</label>
+    <div class="digits" role="group" aria-label="شكل الأرقام">
+      <button type="button" data-d="ar">عربية ٣</button>
+      <button type="button" data-d="en">إنجليزية 3</button>
+    </div>
     <div class="field">
       <label for="num">البسط</label>
       <input id="num" autocomplete="off" inputmode="text" enterkeyhint="next">

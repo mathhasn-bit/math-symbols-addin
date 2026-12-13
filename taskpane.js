@@ -15,9 +15,25 @@ function say(text, kind) {
 function preview() {
   for (const [inp, out] of [[num, $("pNum")], [den, $("pDen")]]) {
     const v = inp.value.trim();
-    out.textContent = v || "؟";
+    out.textContent = arDigits(v) || "؟";
     out.className = v ? "" : "empty";
   }
+}
+
+// Digit style is the user's choice (عربية ٣ / إنجليزية 3), remembered per device
+const AR = "٠١٢٣٤٥٦٧٨٩";
+let digitStyle = "ar";
+try { digitStyle = localStorage.getItem("digits") === "en" ? "en" : "ar"; } catch (e) {}
+
+function arDigits(s) {
+  return digitStyle === "ar"
+    ? s.replace(/[0-9]/g, (c) => AR[c])
+    : s.replace(/[٠-٩]/g, (c) => String(AR.indexOf(c)));
+}
+
+function showDigitStyle() {
+  for (const b of document.querySelectorAll(".digits button"))
+    b.setAttribute("aria-pressed", b.dataset.d === digitStyle ? "true" : "false");
 }
 
 function xml(s) {
@@ -28,8 +44,8 @@ function xml(s) {
 function mathRun(text, sizeHalfPts) {
   const sz = sizeHalfPts ? `<w:sz w:val="${sizeHalfPts}"/><w:szCs w:val="${sizeHalfPts}"/>` : "";
   return `<m:r><m:rPr><m:sty m:val="p"/></m:rPr>` +
-         `<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/>${sz}</w:rPr>` +
-         `<m:t xml:space="preserve">${xml(text)}</m:t></m:r>`;
+         `<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math" w:cs="Cambria Math"/>${sz}</w:rPr>` +
+         `<m:t xml:space="preserve">${xml(arDigits(text))}</m:t></m:r>`;
 }
 
 function fractionOoxml(n, d, sizeHalfPts) {
@@ -93,6 +109,13 @@ den.addEventListener("input", preview);
 num.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); den.focus(); } });
 den.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); insertFraction(); } });
 btn.addEventListener("click", insertFraction);
+for (const b of document.querySelectorAll(".digits button"))
+  b.addEventListener("click", () => {
+    digitStyle = b.dataset.d;
+    try { localStorage.setItem("digits", digitStyle); } catch (e) {}
+    showDigitStyle(); preview();
+  });
+showDigitStyle();
 
 if (window.Office) {
   Office.onReady((info) => { inWord = info.host === Office.HostType.Word; });
